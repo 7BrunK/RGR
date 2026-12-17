@@ -1,0 +1,7 @@
+task,implementation,reps,mean_ms_per_task,median_ms_per_task,std_ms_per_task,total_seconds,samples_file
+hypergeometric,C++,1000,1.672254983,1.645345,0.10509415409,1.672254983,results/hypergeometric_cpp.csv
+hypergeometric,Python (без библиотек),50,19.363536140081123,18.84880599936878,1.4615120022902166,0.9681768070040562,results/hypergeometric_python_manual.csv
+hypergeometric,Python (NumPy),30000,0.0320666288010519,0.03130899858660996,0.00352507577001289,0.9619988640315569,results/hypergeometric_python_libs.csv
+uniform,C++,20000,0.0414957909,0.041098,0.00178817611464,0.829915818,results/uniform_cpp.csv
+uniform,Python (без библиотек),1000,0.42232533500100544,0.41654950018710224,0.025752017076376615,0.42232533500100544,results/uniform_python_manual.csv
+uniform,Python (NumPy),50000,0.020816320338562944,0.01991700082726311,0.0030798330753813857,1.0408160169281473,results/uniform_python_libs.csv

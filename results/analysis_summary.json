@@ -1,0 +1,109 @@
+{
+  "hypergeometric": {
+    "parameters": {
+      "M": 500,
+      "D": 90,
+      "n": 36,
+      "num_samples": 360,
+      "k_min": 0,
+      "k_max": 36
+    },
+    "theory": {
+      "mean": 6.48,
+      "variance": 4.940902605210422,
+      "std": 2.2228141184566965,
+      "mode": 6,
+      "skewness": 0.24745216258769429,
+      "kurtosis_excess": 0.0022991737627005016
+    },
+    "implementations": {
+      "C++": {
+        "n": 360,
+        "mean": 6.555555555555555,
+        "variance": 5.072113896626431,
+        "std": 2.2521354081463287,
+        "min": 2.0,
+        "max": 16.0,
+        "max_abs_pmf_error": 0.0231855253774165,
+        "max_abs_cdf_error": 0.024504847919652906
+      },
+      "Python (без библиотек)": {
+        "n": 360,
+        "mean": 6.541666666666667,
+        "variance": 4.6834958217270195,
+        "std": 2.1641385865343787,
+        "min": 2.0,
+        "max": 13.0,
+        "max_abs_pmf_error": 0.037074414266305394,
+        "max_abs_cdf_error": 0.03006040347520844
+      },
+      "Python (NumPy)": {
+        "n": 360,
+        "mean": 6.627777777777778,
+        "variance": 5.30396162178892,
+        "std": 2.3030331351912676,
+        "min": 0.0,
+        "max": 13.0,
+        "max_abs_pmf_error": 0.040012886514360205,
+        "max_abs_cdf_error": 0.04802374666604631
+      }
+    }
+  },
+  "uniform": {
+    "parameters": {
+      "a": 6,
+      "b": 9,
+      "count": 5000
+    },
+    "theory": {
+      "mean": 7.5,
+      "variance": 0.75,
+      "std": 0.8660254037844386,
+      "two_sigma": 1.7320508075688772,
+      "interval_2sigma": [
+        5.767949192431123,
+        9.232050807568877
+      ],
+      "probability_within_2sigma": 1.0,
+      "chebyshev_lower_bound": 0.75
+    },
+    "implementations": {
+      "C++": {
+        "n": 5000,
+        "mean": 7.513342324090679,
+        "variance": 0.7416788068450546,
+        "std": 0.8612077605578428,
+        "min": 6.00107192796,
+        "max": 8.9996210281,
+        "all_in_interval": true,
+        "empirical_prob_within_2sigma": 1.0,
+        "empirical_prob_within_2sigma_sample_stats": 1.0,
+        "max_abs_cdf_error": 0.0122000000000001
+      },
+      "Python (без библиотек)": {
+        "n": 5000,
+        "mean": 7.498816677595541,
+        "variance": 0.7341046183853044,
+        "std": 0.8567990536790434,
+        "min": 6.000312043327,
+        "max": 8.999356765463,
+        "all_in_interval": true,
+        "empirical_prob_within_2sigma": 1.0,
+        "empirical_prob_within_2sigma_sample_stats": 1.0,
+        "max_abs_cdf_error": 0.010999999999999899
+      },
+      "Python (NumPy)": {
+        "n": 5000,
+        "mean": 7.532628745898507,
+        "variance": 0.7547988412971309,
+        "std": 0.8687915983117763,
+        "min": 6.000227945501,
+        "max": 8.998954125632,
+        "all_in_interval": true,
+        "empirical_prob_within_2sigma": 1.0,
+        "empirical_prob_within_2sigma_sample_stats": 1.0,
+        "max_abs_cdf_error": 0.024800000000000155
+      }
+    }
+  }
+}
