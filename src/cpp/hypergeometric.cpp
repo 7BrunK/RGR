@@ -2,7 +2,9 @@
 #include <cstdlib>
 #include <ctime>
 #include <cmath>
-#include <windows.h>
+#include <chrono>
+#include <vector>
+#include <algorithm>
 
 static const int N = 18;
 static const int TOTAL = 500;
@@ -26,9 +28,77 @@ int draw_hypergeometric() {
     return s;
 }
 
-int main() {
-    SetConsoleOutputCP(65001);
+int main(int argc, char** argv) {
     srand(time(nullptr));
+
+    if (argc > 1) {
+        const char* samples_path = argv[1];
+        long long reps = (argc > 2) ? atoll(argv[2]) : 1000;
+
+        int samples[NUM_SAMPLES];
+        for (int i = 0; i < NUM_SAMPLES; ++i)
+            samples[i] = draw_hypergeometric();
+
+        FILE* csv = fopen(samples_path, "w");
+        fprintf(csv, "x\n");
+        for (int i = 0; i < NUM_SAMPLES; ++i)
+            fprintf(csv, "%d\n", samples[i]);
+        fclose(csv);
+
+        long long checksum = 0;
+        for (int i = 0; i < 5; ++i) {
+            long long warm = 0;
+            for (int j = 0; j < NUM_SAMPLES; ++j)
+                warm += draw_hypergeometric();
+            checksum += warm;
+        }
+
+        std::vector<double> durations_ms;
+        durations_ms.reserve(static_cast<size_t>(reps));
+        for (long long r = 0; r < reps; ++r) {
+            auto t0 = std::chrono::steady_clock::now();
+            long long one_task_sum = 0;
+            for (int i = 0; i < NUM_SAMPLES; ++i)
+                one_task_sum += draw_hypergeometric();
+            auto t1 = std::chrono::steady_clock::now();
+            checksum += one_task_sum;
+            durations_ms.push_back(
+                std::chrono::duration<double, std::milli>(t1 - t0).count());
+        }
+
+        double total_ms = 0.0;
+        for (double d : durations_ms) total_ms += d;
+        double mean_ms = total_ms / static_cast<double>(reps);
+        double var = 0.0;
+        for (double d : durations_ms) {
+            double diff = d - mean_ms;
+            var += diff * diff;
+        }
+        double std_ms = sqrt(var / static_cast<double>(reps));
+
+        std::vector<double> sorted = durations_ms;
+        std::sort(sorted.begin(), sorted.end());
+        double median_ms = sorted[sorted.size() / 2];
+        if (sorted.size() % 2 == 0) {
+            median_ms = 0.5 * (sorted[sorted.size() / 2 - 1] +
+                               sorted[sorted.size() / 2]);
+        }
+
+        printf("{\n"
+               "  \"implementation\": \"C++\",\n"
+               "  \"task\": \"hypergeometric\",\n"
+               "  \"samples_file\": \"%s\",\n"
+               "  \"reps\": %lld,\n"
+               "  \"mean_ms_per_task\": %.12g,\n"
+               "  \"median_ms_per_task\": %.12g,\n"
+               "  \"std_ms_per_task\": %.12g,\n"
+               "  \"total_seconds\": %.12g,\n"
+               "  \"checksum\": %lld\n"
+               "}\n",
+               samples_path, reps, mean_ms, median_ms, std_ms,
+               total_ms / 1000.0, checksum);
+        return 0;
+    }
 
     int samples[NUM_SAMPLES];
     for (int i = 0; i < NUM_SAMPLES; ++i)
@@ -60,6 +130,5 @@ int main() {
     printf("СКО  опыт: %.4f, теор: %.4f\n", sqrt(var_e), sqrt(var_t));
     printf("\nДанные сохранены в hyper_data.csv\n");
 
-    getchar();
     return 0;
 }

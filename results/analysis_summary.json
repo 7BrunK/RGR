@@ -19,13 +19,13 @@
     "implementations": {
       "C++": {
         "n": 360,
-        "mean": 6.555555555555555,
-        "variance": 5.072113896626431,
-        "std": 2.2521354081463287,
-        "min": 2.0,
-        "max": 16.0,
-        "max_abs_pmf_error": 0.0231855253774165,
-        "max_abs_cdf_error": 0.024504847919652906
+        "mean": 6.5055555555555555,
+        "variance": 5.086320024760137,
+        "std": 2.2552871268998405,
+        "min": 1.0,
+        "max": 12.0,
+        "max_abs_pmf_error": 0.03897566294776081,
+        "max_abs_cdf_error": 0.027282625697430674
       },
       "Python (без библиотек)": {
         "n": 360,
@@ -70,15 +70,15 @@
     "implementations": {
       "C++": {
         "n": 5000,
-        "mean": 7.513342324090679,
-        "variance": 0.7416788068450546,
-        "std": 0.8612077605578428,
-        "min": 6.00107192796,
-        "max": 8.9996210281,
+        "mean": 7.4765531734,
+        "variance": 0.7678185222560433,
+        "std": 0.8762525447929057,
+        "min": 6.000021,
+        "max": 8.999768,
         "all_in_interval": true,
         "empirical_prob_within_2sigma": 1.0,
         "empirical_prob_within_2sigma_sample_stats": 1.0,
-        "max_abs_cdf_error": 0.0122000000000001
+        "max_abs_cdf_error": 0.02300000000000013
       },
       "Python (без библиотек)": {
         "n": 5000,

@@ -4,21 +4,21 @@
     "task": "hypergeometric",
     "samples_file": "results/hypergeometric_cpp.csv",
     "reps": 1000,
-    "mean_ms_per_task": 1.672254983,
-    "median_ms_per_task": 1.645345,
-    "std_ms_per_task": 0.10509415409,
-    "total_seconds": 1.672254983,
-    "checksum": 2330676
+    "mean_ms_per_task": 1.416722245,
+    "median_ms_per_task": 1.409645,
+    "std_ms_per_task": 0.0236355611096,
+    "total_seconds": 1.416722245,
+    "checksum": 2344363
   },
   {
     "implementation": "Python (без библиотек)",
     "task": "hypergeometric",
     "samples_file": "results/hypergeometric_python_manual.csv",
     "reps": 50,
-    "mean_ms_per_task": 19.363536140081123,
-    "median_ms_per_task": 18.84880599936878,
-    "std_ms_per_task": 1.4615120022902166,
-    "total_seconds": 0.9681768070040562,
+    "mean_ms_per_task": 19.136591219958063,
+    "median_ms_per_task": 19.08635800009506,
+    "std_ms_per_task": 0.9066094456103552,
+    "total_seconds": 0.9568295609979032,
     "checksum": 7
   },
   {
@@ -26,10 +26,10 @@
     "task": "hypergeometric",
     "samples_file": "results/hypergeometric_python_libs.csv",
     "reps": 30000,
-    "mean_ms_per_task": 0.0320666288010519,
-    "median_ms_per_task": 0.03130899858660996,
-    "std_ms_per_task": 0.00352507577001289,
-    "total_seconds": 0.9619988640315569,
+    "mean_ms_per_task": 0.03143164853330139,
+    "median_ms_per_task": 0.03078800000366755,
+    "std_ms_per_task": 0.003662679271309104,
+    "total_seconds": 0.9429494559990417,
     "checksum": 2316
   },
   {
@@ -37,21 +37,21 @@
     "task": "uniform",
     "samples_file": "results/uniform_cpp.csv",
     "reps": 20000,
-    "mean_ms_per_task": 0.0414957909,
-    "median_ms_per_task": 0.041098,
-    "std_ms_per_task": 0.00178817611464,
-    "total_seconds": 0.829915818,
-    "checksum": 300050.100079
+    "mean_ms_per_task": 0.0248405238,
+    "median_ms_per_task": 0.023704,
+    "std_ms_per_task": 0.00469304058057,
+    "total_seconds": 0.496810476,
+    "checksum": 300125.166983
   },
   {
     "implementation": "Python (без библиотек)",
     "task": "uniform",
     "samples_file": "results/uniform_python_manual.csv",
     "reps": 1000,
-    "mean_ms_per_task": 0.42232533500100544,
-    "median_ms_per_task": 0.41654950018710224,
-    "std_ms_per_task": 0.025752017076376615,
-    "total_seconds": 0.42232533500100544,
+    "mean_ms_per_task": 0.41213850001076935,
+    "median_ms_per_task": 0.4028840003229561,
+    "std_ms_per_task": 0.047194776555852205,
+    "total_seconds": 0.41213850001076935,
     "checksum": 15.13485620917451
   },
   {
@@ -59,10 +59,10 @@
     "task": "uniform",
     "samples_file": "results/uniform_python_libs.csv",
     "reps": 50000,
-    "mean_ms_per_task": 0.020816320338562944,
-    "median_ms_per_task": 0.01991700082726311,
-    "std_ms_per_task": 0.0030798330753813857,
-    "total_seconds": 1.0408160169281473,
+    "mean_ms_per_task": 0.0204377214809756,
+    "median_ms_per_task": 0.019617000361904502,
+    "std_ms_per_task": 0.003350439072881012,
+    "total_seconds": 1.0218860740487798,
     "checksum": 15.54134613841655
   }
 ]
